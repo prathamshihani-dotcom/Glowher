@@ -88,6 +88,7 @@ export default function RootLayout({
         <link rel="icon" href="/brand/glowher-logo.png" sizes="any" />
         {/* Google Tag Manager */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KLPCCBJZ" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M6L27NP2" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -103,6 +104,12 @@ export default function RootLayout({
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-KLPCCBJZ"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-M6L27NP2"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}

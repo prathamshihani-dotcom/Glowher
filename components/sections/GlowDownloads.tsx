@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { glowherContent, siteConfig } from "@/lib/content";
+import { saveLeadToBackend } from "@/lib/supabase";
 import type { DownloadItem } from "@/lib/types";
 
 const COUNTRY_CODES = [
@@ -129,7 +130,21 @@ export default function GlowDownloads() {
     };
 
     try {
-      // 1. Client webhook
+      // 1. Save PDF download lead to shared Supabase backend
+      await saveLeadToBackend({
+        source_page: "glowher",
+        form_type: "pdf_download",
+        name: trimmedName,
+        phone: fullPhone,
+        goal: payload.goal,
+        utm_source: payload.utm_source,
+        utm_medium: payload.utm_medium,
+        utm_campaign: payload.utm_campaign,
+        utm_content: payload.utm_content,
+        page_url: typeof window !== "undefined" ? window.location.href : null,
+      });
+
+      // 2. Client webhook if configured
       const webhookUrl = process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL;
       if (webhookUrl) {
         try {
@@ -142,17 +157,6 @@ export default function GlowDownloads() {
         } catch (e) {
           console.warn("Client webhook notice:", e);
         }
-      }
-
-      // 2. Server API route
-      try {
-        await fetch("/api/lead", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-      } catch {
-        // Ignored in static export
       }
 
       // 3. Track conversion

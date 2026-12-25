@@ -32,6 +32,31 @@ export default function GlowPricing() {
             {plan.name}
           </h3>
 
+          {(plan.strikePrice || plan.discountBadge) && (
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              {plan.strikePrice && (
+                <span
+                  className={`text-sm sm:text-base line-through font-semibold ${
+                    isDark ? "text-cotton/80" : "text-muted"
+                  }`}
+                >
+                  {plan.strikePrice}
+                </span>
+              )}
+              {plan.discountBadge && (
+                <span
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide ${
+                    isDark
+                      ? "bg-cotton text-bordeaux"
+                      : "bg-cotton/80 text-bordeaux border border-cotton"
+                  }`}
+                >
+                  {plan.discountBadge}
+                </span>
+              )}
+            </div>
+          )}
+
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-6">
             <span className="text-3xl sm:text-3xl lg:text-3xl xl:text-4xl font-extrabold tracking-tight">
               {plan.price}

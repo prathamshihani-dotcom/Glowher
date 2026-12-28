@@ -1,6 +1,10 @@
 import { glowherContent } from "@/lib/content";
 
-export default function GlowSession() {
+interface GlowSessionProps {
+  heading?: string;
+}
+
+export default function GlowSession({ heading }: GlowSessionProps) {
   const { sessionBreakdown } = glowherContent;
 
   return (
@@ -11,7 +15,7 @@ export default function GlowSession() {
             Your 30-minute session
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-white leading-tight">
-            Simple enough for a busy morning.
+            {heading || "Simple enough for a busy morning."}
           </h2>
         </div>
 

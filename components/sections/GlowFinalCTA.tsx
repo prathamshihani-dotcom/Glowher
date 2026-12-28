@@ -2,7 +2,11 @@ import Link from "next/link";
 import SafeImage from "../SafeImage";
 import { glowherContent, siteConfig, IMAGES } from "@/lib/content";
 
-export default function GlowFinalCTA() {
+interface GlowFinalCTAProps {
+  heading?: string;
+}
+
+export default function GlowFinalCTA({ heading }: GlowFinalCTAProps) {
   const { hero } = glowherContent;
 
   return (
@@ -38,7 +42,7 @@ export default function GlowFinalCTA() {
 
           {/* High-visibility Headline */}
           <h2 className="text-[26px] sm:text-[36px] md:text-[44px] font-extrabold tracking-tightest leading-tight text-white mb-3 sm:mb-4">
-            Give your face 30 minutes. Feel the natural lift every day.
+            {heading || "Give your face 30 minutes. Feel the natural lift every day."}
           </h2>
 
           {/* Supporting Subline */}

@@ -2,7 +2,11 @@ import Link from "next/link";
 import { glowherContent } from "@/lib/content";
 import { PricingPlan } from "@/lib/types";
 
-export default function GlowPricing() {
+interface GlowPricingProps {
+  heading?: string;
+}
+
+export default function GlowPricing({ heading }: GlowPricingProps) {
   const { plans, sharedFeatures } = glowherContent;
 
   const popularPlan = plans.find((p) => p.popular);
@@ -95,7 +99,7 @@ export default function GlowPricing() {
             Pricing
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-bordeaux leading-tight mb-3">
-            Less than a facial. Lasts all month.
+            {heading || "Less than a facial. Lasts all month."}
           </h2>
           <p className="text-muted text-sm sm:text-base max-w-lg mx-auto">
             Every plan includes 30-minute live sessions Monday to Friday, 12 batches throughout the day and WhatsApp support. GST included.

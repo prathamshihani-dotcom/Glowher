@@ -3,7 +3,12 @@ import LeadForm from "../LeadForm";
 import SafeImage from "../SafeImage";
 import { glowherContent, siteConfig, IMAGES } from "@/lib/content";
 
-export default function HeroGlowher() {
+interface HeroGlowherProps {
+  h1?: string;
+  sub?: string;
+}
+
+export default function HeroGlowher({ h1, sub }: HeroGlowherProps) {
   const { hero, heroPhoto } = glowherContent;
 
   return (
@@ -45,13 +50,19 @@ export default function HeroGlowher() {
               </div>
 
               {/* H1 */}
-              <h1 className="text-[22px] xs:text-[24px] sm:text-[38px] md:text-[50px] lg:text-[64px] font-extrabold tracking-tight text-bordeaux leading-[1.12] sm:leading-[1.06] mb-1.5 sm:mb-5">
-                {hero.h1}
+              <h1
+                className={`${
+                  h1
+                    ? "text-[22px] xs:text-[24px] sm:text-[34px] md:text-[42px] lg:text-[50px]"
+                    : "text-[22px] xs:text-[24px] sm:text-[38px] md:text-[50px] lg:text-[64px]"
+                } font-extrabold tracking-tight text-bordeaux leading-[1.12] sm:leading-[1.06] mb-1.5 sm:mb-5`}
+              >
+                {h1 || hero.h1}
               </h1>
 
               {/* Sub-headline */}
               <p className="text-xs sm:text-base lg:text-[18px] text-bordeaux/90 sm:text-bordeaux font-medium leading-relaxed max-w-xl mb-3 sm:mb-6">
-                {hero.sub}
+                {sub || hero.sub}
               </p>
 
               {/* Desktop Buttons */}

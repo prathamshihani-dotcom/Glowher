@@ -1,8 +1,15 @@
 import Link from "next/link";
 import { glowherContent } from "@/lib/content";
+import type { FaqItem } from "@/lib/types";
 
-export default function GlowFAQ() {
-  const { faqs } = glowherContent;
+interface GlowFAQProps {
+  heading?: string;
+  faqs?: FaqItem[];
+}
+
+export default function GlowFAQ({ heading, faqs: customFaqs }: GlowFAQProps) {
+  const { faqs: defaultFaqs } = glowherContent;
+  const faqs = customFaqs && customFaqs.length > 0 ? [...customFaqs, ...defaultFaqs] : defaultFaqs;
 
   return (
     <section className="w-full py-16 sm:py-24 bg-white border-t border-cotton/40">
@@ -12,7 +19,7 @@ export default function GlowFAQ() {
             Good to know
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-bordeaux leading-tight">
-            Good to know.
+            {heading || "Good to know."}
           </h2>
         </div>
 

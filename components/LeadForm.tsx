@@ -177,15 +177,25 @@ export default function LeadForm({ variant, id }: LeadFormProps) {
       if (typeof window.fbq === "function") {
         window.fbq("track", "Lead", { content_name: pageType });
       }
+
+      let redirected = false;
+      const goToWhatsApp = () => {
+        if (redirected) return;
+        redirected = true;
+        window.location.href = targetWhatsappUrl;
+      };
+
       if (typeof window.gtag === "function") {
         window.gtag("event", "generate_lead", {
           event_category: "Lead",
           event_label: pageType,
+          event_callback: goToWhatsApp,
+          event_timeout: 600,
         });
+        setTimeout(goToWhatsApp, 700); // fallback if the callback never fires
+      } else {
+        goToWhatsApp();
       }
-
-      // Direct instant redirect to WhatsApp Business with pre-filled message
-      window.location.href = targetWhatsappUrl;
 
       // Reset submitting flag after a short timeout in case user navigates back
       setTimeout(() => {

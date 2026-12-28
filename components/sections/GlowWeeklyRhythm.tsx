@@ -1,6 +1,10 @@
 import { glowherContent } from "@/lib/content";
 
-export default function GlowWeeklyRhythm() {
+interface GlowWeeklyRhythmProps {
+  heading?: string;
+}
+
+export default function GlowWeeklyRhythm({ heading }: GlowWeeklyRhythmProps) {
   const { weeklyRhythm } = glowherContent;
 
   return (
@@ -12,7 +16,7 @@ export default function GlowWeeklyRhythm() {
             Your Weekly Rhythm
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-bordeaux leading-tight mb-4">
-            Monday to Friday. Face Yoga + Abhyanga.
+            {heading || "Monday to Friday. Face Yoga + Abhyanga."}
           </h2>
           <p className="text-muted text-base sm:text-lg leading-relaxed">
             Thoughtfully balanced between two complementary practices — 3 days of Face Yoga for lift, tone and symmetry, and 2 days of Ayurvedic Abhyanga for lymphatic drainage and calming circulation.

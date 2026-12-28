@@ -3,12 +3,27 @@
 import Image from "next/image";
 import { glowherContent } from "@/lib/content";
 
-export default function GlowTransformations() {
+interface GlowTransformationsProps {
+  heading?: string;
+  firstIds?: string[];
+}
+
+export default function GlowTransformations({ heading, firstIds }: GlowTransformationsProps) {
   const { transformations } = glowherContent;
 
   if (!transformations || transformations.length === 0) {
     return null;
   }
+
+  const orderedTransformations =
+    firstIds && firstIds.length > 0
+      ? [
+          ...firstIds
+            .map((id) => transformations.find((t) => t.id === id))
+            .filter((t): t is NonNullable<typeof t> => Boolean(t)),
+          ...transformations.filter((t) => !firstIds.includes(t.id)),
+        ]
+      : transformations;
 
   return (
     <section id="results" className="w-full py-16 sm:py-24 bg-softpink border-b border-cotton">
@@ -19,7 +34,7 @@ export default function GlowTransformations() {
             Real Client Results
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-bordeaux leading-tight mb-3">
-            Transformations that speak.
+            {heading || "Transformations that speak."}
           </h2>
           <p className="text-muted text-base sm:text-lg leading-relaxed">
             Real transformations from consistent Face Yoga and Abhyanga practice. No filters, no invasive treatments, and zero expensive tools.
@@ -28,7 +43,7 @@ export default function GlowTransformations() {
 
         {/* Transformations Grid / Mobile Slider */}
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory px-4 sm:px-0 scroll-px-4 no-scrollbar">
-          {transformations.map((t) => (
+          {orderedTransformations.map((t) => (
             <div
               key={t.id}
               className="w-[85%] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start whitespace-normal bg-white rounded-card-lg border border-cotton shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow"

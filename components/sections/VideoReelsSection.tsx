@@ -9,6 +9,7 @@ interface VideoReelsSectionProps {
   mode?: "classes" | "feedback" | "all";
   id?: string;
   initialTab?: "classes" | "feedback";
+  heading?: string;
 }
 
 function extractYouTubeId(urlOrId?: string): string | null {
@@ -76,6 +77,7 @@ export default function VideoReelsSection({
   mode = "classes",
   id,
   initialTab,
+  heading,
 }: VideoReelsSectionProps) {
   const { classReels = [], videoReels = [] } = glowherContent;
 
@@ -139,9 +141,11 @@ export default function VideoReelsSection({
   const eyebrowText = isClasses
     ? "Live Google Meet Batches"
     : "Client Feedback";
-  const headingText = isClasses
-    ? "See what happens inside our live face yoga classes."
-    : "Real feedback from women who practice with GlowHer.";
+  const headingText =
+    heading ||
+    (isClasses
+      ? "See what happens inside our live face yoga classes."
+      : "Real feedback from women who practice with GlowHer.");
   const descText = isClasses
     ? "Real technique guidance, live coach corrections, and guided lymphatic Abhyanga massage in every 30-minute session."
     : "Authentic transformation stories, facial tone improvements, and daily habit breakthroughs.";

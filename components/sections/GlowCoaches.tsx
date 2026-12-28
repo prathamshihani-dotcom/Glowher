@@ -1,7 +1,11 @@
 import SafeImage from "../SafeImage";
 import { glowherContent } from "@/lib/content";
 
-export default function GlowCoaches() {
+interface GlowCoachesProps {
+  heading?: string;
+}
+
+export default function GlowCoaches({ heading }: GlowCoachesProps) {
   const { coaches } = glowherContent;
 
   return (
@@ -12,7 +16,7 @@ export default function GlowCoaches() {
             Your coaches
           </span>
           <h2 className="text-[26px] sm:text-[34px] md:text-[42px] font-extrabold tracking-tightest text-bordeaux leading-tight">
-            Certified face yoga instructors.
+            {heading || "Certified face yoga instructors."}
           </h2>
         </div>
 
